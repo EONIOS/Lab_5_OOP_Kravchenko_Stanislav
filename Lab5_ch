@@ -1,0 +1,53 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace Lab5_OOP_Kravchenko
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void btnCount_Click(object sender, EventArgs e)
+        {
+            string input = txtInput.Text.ToLower();
+
+            char[] vowels = { 'а', 'е', 'є', 'и', 'і', 'ї', 'о', 'у', 'ю', 'я' };
+
+            Dictionary<char, int> stats = new Dictionary<char, int>();
+            int totalCount = 0;
+
+            foreach (char c in input)
+            {
+                if (vowels.Contains(c))
+                {
+                    totalCount++;
+                    if (stats.ContainsKey(c))
+                        stats[c]++;
+                    else
+                        stats[c] = 1;
+                }
+            }
+
+            lblTotal.Text = $"Загальна кількість голосних: {totalCount}";
+
+            resultList.Items.Clear();
+            if (totalCount > 0)
+            {
+                foreach (var pair in stats)
+                {
+                    resultList.Items.Add($"Буква '{pair.Key}': {pair.Value}");
+                }
+            }
+            else
+            {
+                resultList.Items.Add("Голосних не знайдено.");
+            }
+        }
+    }
+}
